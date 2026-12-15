@@ -66,7 +66,7 @@ function drkaos_cursor_icons() {
 		'crosshair' => array( __( 'Mirino', 'drkaos-wp-theme' ), '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>', 'center' ),
 		'eye'       => array( __( 'Occhio', 'drkaos-wp-theme' ), '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 5C6.5 5 2.5 9 1 12c1.5 3 5.5 7 11 7s9.5-4 11-7c-1.5-3-5.5-7-11-7zm0 3a4 4 0 110 8 4 4 0 010-8z"/></svg>', 'center' ),
 		'hexagon'   => array( __( 'Esagono', 'drkaos-wp-theme' ), '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/></svg>', 'center' ),
-		'drkaos'    => array( __( 'Simbolo DR.KAOS', 'drkaos-wp-theme' ), '', 'center' ),
+		'drkaos'    => array( __( 'Simbolo del brand', 'drkaos-wp-theme' ), '', 'center' ),
 	);
 }
 
@@ -245,7 +245,7 @@ function drkaos_cursor_enqueue() {
 	if ( 'icon' === $shape && isset( $icons[ $icon ] ) ) {
 		$anchor = $icons[ $icon ][2];
 		$markup = 'drkaos' === $icon
-			? '<img src="' . esc_url( DRKAOS_THEME_URL . '/assets/img/icon-white.png' ) . '" alt="">'
+			? '<img src="' . esc_url( drkaos_brand_asset( 'icon' ) ) . '" alt="">'
 			: $icons[ $icon ][1];
 	} elseif ( 'image' === $shape && drkaos_cursor_opt( 'image' ) ) {
 		$anchor = 'topleft' === drkaos_cursor_opt( 'image_anchor' ) ? 'topleft' : 'center';

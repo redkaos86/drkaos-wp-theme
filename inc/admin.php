@@ -59,8 +59,8 @@ function drkaos_admin_enqueue() {
 		wp_enqueue_script( 'drkaos-admin-contrast', DRKAOS_THEME_URL . '/assets/js/admin-contrast.js', array(), drkaos_asset_ver( '/assets/js/admin-contrast.js' ), true );
 	}
 
-	$logo = esc_url( DRKAOS_THEME_URL . '/assets/img/logo-white.png' );
-	$icon = esc_url( DRKAOS_THEME_URL . '/assets/img/icon-white.png' );
+	$logo = esc_url( drkaos_brand_asset( 'logo' ) );
+	$icon = esc_url( drkaos_brand_asset( 'icon' ) );
 	$css  = drkaos_admin_color_vars();
 	$css .= "#adminmenu li.drkaos-logo{margin:0;}#adminmenu li.drkaos-logo a{display:block;height:84px;margin:14px 12px 10px;border-radius:12px;background:url('{$logo}') center / contain no-repeat;transition:opacity .2s;}#adminmenu li.drkaos-logo a:hover{opacity:.8;background-color:transparent;}";
 	$css .= "body.folded #adminmenu li.drkaos-logo a{height:34px;margin:14px 6px 10px;background-image:url('{$icon}');}";
@@ -71,14 +71,15 @@ function drkaos_admin_enqueue() {
 add_action( 'admin_enqueue_scripts', 'drkaos_admin_enqueue', 99 );
 
 /**
- * Inserisce in cima al menu il logo cliccabile verso drkaos.it.
+ * Inserisce in cima al menu il logo del brand, cliccabile (link impostato in Aspetto → Brand).
  */
 function drkaos_admin_menu_logo() {
 	if ( ! drkaos_admin_style_enabled() ) {
 		return;
 	}
-	$url   = esc_url( apply_filters( 'drkaos_logo_url', 'https://drkaos.it' ) );
-	$label = esc_attr__( 'DR.KAOS - vai al sito', 'drkaos-wp-theme' );
+	$url = esc_url( apply_filters( 'drkaos_logo_url', drkaos_brand( 'link' ) ) );
+	/* translators: %s: nome del brand */
+	$label = sprintf( esc_attr__( '%s - vai al sito', 'drkaos-wp-theme' ), drkaos_brand( 'name' ) );
 	?>
 	<script>
 		document.addEventListener('DOMContentLoaded', function () {

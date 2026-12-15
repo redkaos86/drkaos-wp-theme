@@ -17,6 +17,9 @@ Nessun stile imposto, nessuna dipendenza. Supporta le Theme Locations di Element
 3. Installa Elementor e costruisci header, footer e pagine.
 
 == Changelog ==
+= 2.3.0 =
+* Brand personalizzabile (Aspetto → Brand): nome, logo, icona, link, sfondo del login, testo in fondo alla dashboard, nome e autore del tema in Aspetto → Temi, popup KaosSlider disattivabile. Di base resta DR.KAOS.
+
 = 2.2.1 =
 * L'indirizzo del tema nell'intestazione punta al repository GitHub.
 

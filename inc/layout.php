@@ -81,7 +81,7 @@ function drkaos_add_layout_metabox() {
 	foreach ( $post_types as $post_type ) {
 		add_meta_box(
 			'drkaos_layout',
-			esc_html__( 'DR.KAOS: header e footer', 'drkaos-wp-theme' ),
+			esc_html( sprintf( /* translators: %s: nome del brand */ __( '%s: header e footer', 'drkaos-wp-theme' ), drkaos_brand( 'name' ) ) ),
 			'drkaos_layout_metabox_html',
 			$post_type,
 			'side',

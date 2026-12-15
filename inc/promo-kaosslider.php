@@ -58,7 +58,7 @@ add_action( 'customize_register', 'drkaos_promo_customize_register' );
  * @return bool
  */
 function drkaos_promo_should_show() {
-	if ( ! apply_filters( 'drkaos_promo_kaosslider', true ) || ! current_user_can( 'manage_options' ) ) {
+	if ( ! apply_filters( 'drkaos_promo_kaosslider', true ) || ! drkaos_brand( 'show_promo' ) || ! current_user_can( 'manage_options' ) ) {
 		return false;
 	}
 

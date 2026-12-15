@@ -154,7 +154,7 @@ function drkaos_maint_sanitize( $in ) {
  */
 function drkaos_maint_css_vars( $o ) {
 	$fonts = drkaos_maint_fonts();
-	$bg    = $o['bg_image'] ? $o['bg_image'] : DRKAOS_THEME_URL . '/assets/img/login-bg.jpg';
+	$bg    = $o['bg_image'] ? $o['bg_image'] : drkaos_brand_asset( 'login_bg' );
 
 	$vars = array(
 		'--dkm-bg'           => 'url("' . esc_url_raw( $bg ) . '")',
@@ -199,7 +199,7 @@ function drkaos_maint_tokens( $text ) {
  * @return string
  */
 function drkaos_maint_markup( $o, $preview = false ) {
-	$logo = $o['logo'] ? $o['logo'] : DRKAOS_THEME_URL . '/assets/img/logo-white.png';
+	$logo = $o['logo'] ? $o['logo'] : drkaos_brand_asset( 'logo' );
 
 	ob_start();
 	?>

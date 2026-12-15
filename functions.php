@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DRKAOS_THEME_VERSION', '2.2.1' );
+define( 'DRKAOS_THEME_VERSION', '2.3.0' );
 define( 'DRKAOS_THEME_DIR', get_template_directory() );
 define( 'DRKAOS_THEME_URL', get_template_directory_uri() );
 
@@ -40,6 +40,7 @@ function drkaos_json( $data ) {
 	return wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 }
 
+require_once DRKAOS_THEME_DIR . '/inc/brand.php';
 require_once DRKAOS_THEME_DIR . '/inc/branding.php';
 require_once DRKAOS_THEME_DIR . '/inc/layout.php';
 require_once DRKAOS_THEME_DIR . '/inc/admin.php';

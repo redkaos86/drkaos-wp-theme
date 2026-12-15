@@ -62,8 +62,8 @@ function drkaos_maint_admin_assets( $hook ) {
 		'window.drkaosMaintAdmin = ' . drkaos_json(
 			array(
 				'fonts'     => $fonts,
-				'defaultBg' => DRKAOS_THEME_URL . '/assets/img/login-bg.jpg',
-				'defaultLogo' => DRKAOS_THEME_URL . '/assets/img/logo-white.png',
+				'defaultBg' => drkaos_brand_asset( 'login_bg' ),
+				'defaultLogo' => drkaos_brand_asset( 'logo' ),
 				'year'      => gmdate( 'Y' ),
 				'site'      => get_bloginfo( 'name' ),
 				'pick'      => __( 'Scegli immagine', 'drkaos-wp-theme' ),
@@ -160,14 +160,14 @@ function drkaos_maint_admin_page() {
 
 				<section class="dkma-card">
 					<h2><?php esc_html_e( 'Sfondo', 'drkaos-wp-theme' ); ?></h2>
-					<?php drkaos_maint_image_field( 'bg_image', $o['bg_image'], DRKAOS_THEME_URL . '/assets/img/login-bg.jpg' ); ?>
+					<?php drkaos_maint_image_field( 'bg_image', $o['bg_image'], drkaos_brand_asset( 'login_bg' ) ); ?>
 					<p class="dkma-row"><label><?php esc_html_e( 'Scurisci lo sfondo', 'drkaos-wp-theme' ); ?></label>
 						<?php drkaos_maint_range( 'overlay', $o['overlay'], 0, 100, '%' ); ?></p>
 				</section>
 
 				<section class="dkma-card">
 					<h2><?php esc_html_e( 'Logo', 'drkaos-wp-theme' ); ?></h2>
-					<?php drkaos_maint_image_field( 'logo', $o['logo'], DRKAOS_THEME_URL . '/assets/img/logo-white.png' ); ?>
+					<?php drkaos_maint_image_field( 'logo', $o['logo'], drkaos_brand_asset( 'logo' ) ); ?>
 					<p class="dkma-row"><label><?php esc_html_e( 'Larghezza del logo', 'drkaos-wp-theme' ); ?></label>
 						<?php drkaos_maint_range( 'logo_width', $o['logo_width'], 40, 900 ); ?></p>
 				</section>

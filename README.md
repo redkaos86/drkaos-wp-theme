@@ -30,6 +30,7 @@ Tema WordPress **vuoto e leggero**, pensato per [Elementor](https://elementor.co
 | **Cursore personalizzato** (pallina, anello, icone, logo, ingrandimento, effetto negativo) | Personalizza → *Cursore personalizzato* |
 | **Modalità manutenzione** con interruttore nella barra admin e pagina personalizzabile | Barra admin → *Manutenzione* / Aspetto → *Manutenzione* |
 | **Portfolio e Servizi**: voci a parte per lavori (con settori, cliente, anno, link) e servizi (con sottotitolo e prezzo/informazioni) | Menu *Portfolio* e *Servizi* |
+| **Brand personalizzabile** (white label): nome, logo, icona, link, sfondo del login, testi, nome del tema, popup KaosSlider | Aspetto → *Brand* |
 | **Favicon del sito** (scelta diretta, senza ritaglio) | Personalizza → *Brand DR.KAOS* |
 | **Popup nella Bacheca** per invitare a scaricare KaosSlider | Personalizza → *Brand DR.KAOS* |
 
@@ -44,6 +45,8 @@ define( 'DRKAOS_DISABLE_LOGIN_MATH', true );        // disattiva la verifica mat
 define( 'DRKAOS_DISABLE_MAINTENANCE', true );       // disattiva la modalità manutenzione
 define( 'DRKAOS_DISABLE_ADMIN_STYLE', true );       // dashboard standard di WordPress
 ```
+
+Brand: di base il tema è DR.KAOS; da Aspetto → Brand si cambia tutto. Per ignorare le impostazioni salvate: `define( 'DRKAOS_BRAND_FORCE_DEFAULT', true );` in `wp-config.php`.
 
 Elementor: Portfolio e Servizi hanno sempre il supporto a Elementor (anche se esistono già); per toglierlo, `add_filter( 'drkaos_elementor_for_cpt', '__return_false' );`.
 

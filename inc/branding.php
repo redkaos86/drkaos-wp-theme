@@ -21,7 +21,7 @@ function drkaos_default_colors() {
 }
 
 /**
- * Customizer: sezione "Brand DR.KAOS".
+ * Customizer: sezione del brand (colori, favicon, testo footer).
  *
  * @param WP_Customize_Manager $wp_customize Customizer.
  */
@@ -29,7 +29,8 @@ function drkaos_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'drkaos_brand',
 		array(
-			'title'    => esc_html__( 'Brand DR.KAOS', 'drkaos-wp-theme' ),
+			/* translators: %s: nome del brand */
+			'title'    => sprintf( __( 'Brand %s', 'drkaos-wp-theme' ), drkaos_brand( 'name' ) ),
 			'priority' => 30,
 		)
 	);
@@ -158,8 +159,8 @@ add_action( 'init', 'drkaos_favicon_override' );
  */
 function drkaos_login_styles() {
 	$accent = esc_html( get_theme_mod( 'drkaos_accent', '#00e0b5' ) );
-	$logo   = esc_url( DRKAOS_THEME_URL . '/assets/img/logo-white.png' );
-	$bg     = esc_url( DRKAOS_THEME_URL . '/assets/img/login-bg.jpg' );
+	$logo   = esc_url( drkaos_brand_asset( 'logo' ) );
+	$bg     = esc_url( drkaos_brand_asset( 'login_bg' ) );
 	?>
 	<style>
 		body.login { background: linear-gradient(rgba(2,18,26,.82), rgba(2,18,26,.88)), #02121a url('<?php echo $bg; // phpcs:ignore WordPress.Security.EscapeOutput ?>') center / cover no-repeat fixed !important; }
@@ -198,12 +199,3 @@ add_filter( 'login_headertext', function () {
 	return get_bloginfo( 'name' );
 } );
 
-/**
- * Firma nel footer del pannello admin.
- */
-add_filter(
-	'admin_footer_text',
-	function () {
-		return 'Sito realizzato con <strong>DR.KAOS WP THEME</strong>';
-	}
-);
