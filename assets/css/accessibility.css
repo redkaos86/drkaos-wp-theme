@@ -1,0 +1,124 @@
+/* DR.KAOS WP THEME - pannello di accessibilità */
+.dka-root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.dka-root *, .dka-root *::before, .dka-root *::after { box-sizing: border-box; }
+.dka-root .dka-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Pulsanti: azzera gli stili globali di Elementor/tema */
+.dka-root div button, .dka-root > button.dka-fab {
+	margin: 0; border: 0; cursor: pointer; text-transform: none; letter-spacing: normal; text-shadow: none; font-family: inherit; width: auto;
+}
+.dka-root > button.dka-fab {
+	position: fixed; bottom: var(--dka-bottom, 20px); z-index: 99990; width: 52px; height: 52px; min-height: 0; padding: 0; border-radius: 50%;
+	display: grid; place-items: center; background: var(--dka-color, #00e0b5); color: var(--dka-ink, #02121a);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, .35); transition: transform .2s;
+}
+.dka-root > button.dka-fab:hover { transform: scale(1.08); background: var(--dka-color, #00e0b5); color: var(--dka-ink, #02121a); }
+.dka-root > button.dka-fab svg { width: 28px; height: 28px; }
+.dka-root button:focus-visible, .dka-root a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #02121a; }
+
+.dka-root .dka-panel {
+	position: fixed; bottom: calc(var(--dka-bottom, 20px) + 64px); z-index: 99991;
+	width: min(340px, calc(100vw - 32px)); max-height: min(72vh, 580px); max-height: min(calc(100dvh - var(--dka-bottom, 20px) - 80px), 580px); overflow: auto;
+	background: #10262f; color: #fff; border-radius: 20px; padding: 18px; font-size: 14px; line-height: 1.4; text-align: left;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .14);
+}
+.dka-root .dka-panel[hidden] { display: none; }
+.dka-left > button.dka-fab, .dka-left .dka-panel { left: 20px; right: auto; }
+.dka-right > button.dka-fab, .dka-right .dka-panel { right: 20px; left: auto; }
+
+.dka-root .dka-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.dka-root .dka-head strong { color: #fff; font-size: 17px; }
+.dka-root div button.dka-x { width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; font-size: 22px; line-height: 1; }
+.dka-root div button.dka-x:hover { background: var(--dka-color, #00e0b5); color: var(--dka-ink, #02121a); }
+
+.dka-root .dka-profiles { display: grid; gap: 8px; margin-bottom: 12px; }
+.dka-root div button.dka-prof {
+	display: grid; gap: 2px; width: 100%; text-align: left; padding: 11px 14px; border-radius: 14px; font-size: 13px; line-height: 1.3; font-weight: 500;
+	background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1.5px var(--dka-color, #00e0b5); color: #fff;
+}
+.dka-root div button.dka-prof:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.dka-root div button.dka-prof b { font-size: 14px; font-weight: 700; color: inherit; }
+.dka-root div button.dka-prof span { color: inherit; opacity: .85; }
+.dka-root div button.dka-prof[aria-pressed="true"] { background: var(--dka-color, #00e0b5); color: var(--dka-ink, #02121a); box-shadow: none; }
+.dka-root .dka-info { margin: -2px 0 12px; padding: 11px 14px; border-radius: 14px; background: rgba(255, 255, 255, .07); color: #e6e6e3; font-size: 12.5px; line-height: 1.5; }
+.dka-root .dka-info[hidden] { display: none; }
+
+.dka-root .dka-size { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin-bottom: 10px; }
+.dka-root div button.dka-step { min-width: 48px; height: 44px; padding: 0 10px; border-radius: 14px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 16px; font-weight: 700; }
+.dka-root div button.dka-step:hover:not(:disabled) { background: var(--dka-color, #00e0b5); color: var(--dka-ink, #02121a); }
+.dka-root div button.dka-step:disabled { opacity: .35; cursor: default; }
+.dka-root .dka-size-label { display: grid; text-align: center; font-size: 12.5px; color: #c7dcdc; }
+.dka-root .dka-size-label b { color: #fff; font-size: 16px; }
+
+.dka-root .dka-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dka-root div button.dka-opt {
+	display: flex; align-items: center; gap: 9px; text-align: left; padding: 11px 12px; min-height: 52px; border-radius: 14px;
+	background: rgba(255, 255, 255, .1); color: #fff; font-size: 13px; font-weight: 500; line-height: 1.25;
+}
+.dka-root div button.dka-opt::before { content: ""; flex: none; width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; }
+.dka-root div button.dka-opt:hover { background: rgba(255, 255, 255, .2); color: #fff; }
+.dka-root div button.dka-opt[aria-pressed="true"] { background: var(--dka-color, #00e0b5); color: var(--dka-ink, #02121a); }
+.dka-root div button.dka-opt[aria-pressed="true"]::before { background: currentColor; }
+.dka-root .dka-grid button.dka-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.dka-root div button.dka-reset { display: block; width: 100%; margin-top: 10px; padding: 12px; border-radius: 99px; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); color: #fff; font-size: 14px; font-weight: 600; }
+.dka-root div button.dka-reset:hover { background: #fff; color: #02121a; }
+.dka-root .dka-note { margin: 12px 0 0; font-size: 12px; color: #c7dcdc; }
+.dka-root .dka-note a { color: #fff; text-decoration: underline; }
+
+@media (max-width: 600px) {
+	.dka-left > button.dka-fab, .dka-left .dka-panel { left: 14px; }
+	.dka-right > button.dka-fab, .dka-right .dka-panel { right: 14px; }
+}
+@media print { .dka-root, .dka-mask { display: none !important; } }
+
+/* ---- Effetti sul sito (il pannello resta escluso) ---- */
+
+/* Dimensione: ingrandisce il contenuto, anche quando i testi sono in px */
+html.dka-fs-1 body > *:not(.dka-root):not(.dka-mask):not(.dk-cursor):not(#wpadminbar) { zoom: 1.12; }
+html.dka-fs-2 body > *:not(.dka-root):not(.dka-mask):not(.dk-cursor):not(#wpadminbar) { zoom: 1.25; }
+html.dka-fs-3 body > *:not(.dka-root):not(.dka-mask):not(.dk-cursor):not(#wpadminbar) { zoom: 1.5; }
+html.dka-fs-1, html.dka-fs-2, html.dka-fs-3 { overflow-x: auto; }
+
+html.dka-contrast body,
+html.dka-contrast body *:not(.dka-root):not(.dka-root *):not(#wpadminbar):not(#wpadminbar *):not(.dka-mask):not(.dk-cursor):not(.dk-cursor *) {
+	background-color: #000 !important; color: #fff !important; border-color: #fff !important; text-shadow: none !important;
+}
+html.dka-contrast body a:not(#_):not(#__):not(#___):not(.dka-root a):not(#wpadminbar a),
+html.dka-contrast body a:not(#_):not(#__):not(#___):not(.dka-root a):not(#wpadminbar a) * { color: #ff0 !important; }
+html.dka-contrast body :is(button, .button, .elementor-button, input, select, textarea):not(.dka-root *) { outline: 2px solid #fff !important; outline-offset: -2px; }
+
+html.dka-links body a:not(.dka-root a):not(#wpadminbar a) { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: .2em; }
+html.dka-links body :is(a, button):focus-visible { outline: 3px solid var(--dka-color, #00e0b5) !important; outline-offset: 3px; }
+
+/* Font leggibile (le icone conservano il loro font) */
+html.dka-font body,
+html.dka-font body *:not(i):not(svg):not(svg *):not([class*="icon"]):not([class*="fa-"]):not(.dashicons):not(#wpadminbar *) { font-family: Verdana, "Segoe UI", Arial, sans-serif !important; }
+html.dka-font body :is(h1, h2, h3, h4) { letter-spacing: 0 !important; }
+
+html.dka-space body { line-height: 1.9 !important; letter-spacing: .04em; word-spacing: .12em; }
+html.dka-space body :is(p, li, dd, td, blockquote):not(.dka-root *) { line-height: 1.9 !important; letter-spacing: .04em !important; word-spacing: .12em !important; }
+
+html.dka-still *, html.dka-still *::before, html.dka-still *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.dka-still .elementor-invisible { visibility: visible !important; }
+
+html.dka-cursor .dk-cursor { display: none !important; }
+html.dka-cursor, html.dka-cursor *, html.dka-cursor.dk-hide-native, html.dka-cursor.dk-hide-native * { cursor: auto !important; }
+html.dka-cursor :is(a, button, [role="button"], a *, button *), html.dka-cursor.dk-hide-native :is(a, button, [role="button"], a *, button *) { cursor: pointer !important; }
+
+html.dka-calm :is(marquee, .elementor-background-video-container, .elementor-motion-effects-container, .elementor-shape, [data-a11y-decor]),
+html.dka-calm .dk-cursor,
+html.dka-sr :is(marquee, .elementor-background-video-container, .elementor-shape, [data-a11y-decor]),
+html.dka-sr .dk-cursor { display: none !important; }
+
+html.dka-headings body :is(h1, h2, h3):not(#_):not(#__):not(#___):not(.dka-root *) { background: rgba(255, 214, 0, .35) !important; box-shadow: -.3em 0 0 rgba(255, 214, 0, .28), .3em 0 0 rgba(255, 214, 0, .28); border-radius: .12em; }
+
+html.dka-sr body .skip-link.screen-reader-text {
+	clip: auto !important; clip-path: none !important; position: fixed !important; top: 12px; left: 12px; width: auto; height: auto; margin: 0;
+	padding: 12px 18px; background: #02121a; color: #fff; border-radius: 10px; z-index: 100000;
+}
+html.dka-sr body :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--dka-color, #00e0b5) !important; outline-offset: 3px; }
+
+.dka-mask {
+	position: fixed; inset: 0; z-index: 99980; pointer-events: none; --ry: 50vh;
+	background: linear-gradient(to bottom, rgba(0,0,0,.8) 0, rgba(0,0,0,.8) calc(var(--ry) - 62px), transparent calc(var(--ry) - 62px), transparent calc(var(--ry) + 62px), rgba(0,0,0,.8) calc(var(--ry) + 62px), rgba(0,0,0,.8) 100%);
+}

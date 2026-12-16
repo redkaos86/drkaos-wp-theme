@@ -31,6 +31,7 @@ Tema WordPress **vuoto e leggero**, pensato per [Elementor](https://elementor.co
 | **Modalità manutenzione** con interruttore nella barra admin e pagina personalizzabile | Barra admin → *Manutenzione* / Aspetto → *Manutenzione* |
 | **Portfolio e Servizi**: voci a parte per lavori (con settori, cliente, anno, link) e servizi (con sottotitolo e prezzo/informazioni) | Menu *Portfolio* e *Servizi* |
 | **Brand personalizzabile** (white label): nome, logo, icona, link, sfondo del login, testi, nome del tema, popup KaosSlider | Aspetto → *Brand* |
+| **Accessibilità**: pannello per i visitatori (testo, contrasto, link, font, spaziatura, animazioni, riga di lettura, profili rapidi) e modello di dichiarazione di accessibilità | Aspetto → *Accessibilità* |
 | **Favicon del sito** (scelta diretta, senza ritaglio) | Personalizza → *Brand DR.KAOS* |
 | **Popup nella Bacheca** per invitare a scaricare KaosSlider | Personalizza → *Brand DR.KAOS* |
 

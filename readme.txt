@@ -17,6 +17,9 @@ Nessun stile imposto, nessuna dipendenza. Supporta le Theme Locations di Element
 3. Installa Elementor e costruisci header, footer e pagine.
 
 == Changelog ==
+= 2.4.0 =
+* Pannello di accessibilità (attivo di default, si disattiva da Aspetto → Accessibilità) e creazione della pagina con la dichiarazione di accessibilità.
+
 = 2.3.0 =
 * Brand personalizzabile (Aspetto → Brand): nome, logo, icona, link, sfondo del login, testo in fondo alla dashboard, nome e autore del tema in Aspetto → Temi, popup KaosSlider disattivabile. Di base resta DR.KAOS.
 
