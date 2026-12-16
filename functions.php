@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DRKAOS_THEME_VERSION', '2.4.0' );
+define( 'DRKAOS_THEME_VERSION', '2.5.0' );
 define( 'DRKAOS_THEME_DIR', get_template_directory() );
 define( 'DRKAOS_THEME_URL', get_template_directory_uri() );
 
@@ -51,6 +51,8 @@ require_once DRKAOS_THEME_DIR . '/inc/maintenance.php';
 require_once DRKAOS_THEME_DIR . '/inc/login-url.php';
 require_once DRKAOS_THEME_DIR . '/inc/post-types.php';
 require_once DRKAOS_THEME_DIR . '/inc/accessibility.php';
+require_once DRKAOS_THEME_DIR . '/inc/cursor-effects.php';
+require_once DRKAOS_THEME_DIR . '/inc/back-to-top.php';
 
 /**
  * Setup del tema.

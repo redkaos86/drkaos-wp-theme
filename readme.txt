@@ -17,6 +17,10 @@ Nessun stile imposto, nessuna dipendenza. Supporta le Theme Locations di Element
 3. Installa Elementor e costruisci header, footer e pagine.
 
 == Changelog ==
+= 2.5.0 =
+* Pulsante "Torna su" con anello di avanzamento (anche a gradiente), icone, forme ed effetti (Personalizza → Pulsante "Torna su").
+* Effetti che seguono il mouse: nebbia fluida, alone, scia, scintille, bolle, onde al clic e pulsanti magnetici (Personalizza → Cursore personalizzato).
+
 = 2.4.0 =
 * Pannello di accessibilità (attivo di default, si disattiva da Aspetto → Accessibilità) e creazione della pagina con la dichiarazione di accessibilità.
 

@@ -1,0 +1,62 @@
+/* DR.KAOS WP THEME - pulsante "Torna su" */
+button.dkt {
+	position: fixed; bottom: var(--dkt-bottom, 24px); z-index: 99960; box-sizing: border-box;
+	width: var(--dkt-size, 54px); height: var(--dkt-size, 54px); min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0;
+	display: grid; place-items: center; cursor: pointer; line-height: 1;
+	background: var(--dkt-color, #00e0b5); color: var(--dkt-ink, #02121a); box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+	opacity: 0; visibility: hidden; transform: none;
+	transition: opacity .35s, transform .45s cubic-bezier(.2, .8, .2, 1), visibility 0s .45s, box-shadow .25s, border-radius .25s;
+}
+button.dkt:hover, button.dkt:focus, button.dkt:active { background: var(--dkt-color, #00e0b5); color: var(--dkt-ink, #02121a); }
+button.dkt:focus-visible { outline: 3px solid var(--dkt-color, #00e0b5); outline-offset: 3px; }
+button.dkt.is-visible { opacity: 1; visibility: visible; transition: opacity .35s, transform .45s cubic-bezier(.2, .8, .2, 1), visibility 0s, box-shadow .25s; }
+
+.dkt-circle { border-radius: 50%; }
+button.dkt.dkt-circle { border-radius: 50%; }
+button.dkt.dkt-rounded { border-radius: 14px; }
+button.dkt.dkt-square { border-radius: 0; }
+.dkt-side-right { right: 24px; }
+.dkt-side-left { left: 24px; }
+
+/* Comparsa */
+.dkt-in-slide:not(.is-visible) { transform: translateY(24px) scale(.85); }
+.dkt-in-zoom:not(.is-visible) { transform: scale(.2); }
+.dkt-in-rotate:not(.is-visible) { transform: rotate(-180deg) scale(.4); }
+
+/* Icona e anello */
+.dkt-svg { width: 48%; height: 48%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; grid-area: 1 / 1; transition: transform .3s; }
+.dkt-ring { grid-area: 1 / 1; width: 100%; height: 100%; transform: rotate(-90deg); }
+.dkt-ring circle { fill: none; stroke-width: 2.6; }
+.dkt-ring-bg { stroke: currentColor; opacity: .2; }
+.dkt-ring-fill { stroke: currentColor; stroke-linecap: round; stroke-dasharray: 131.95; stroke-dashoffset: 131.95; transition: stroke-dashoffset .12s linear; }
+
+/* Passaggio del mouse */
+.dkt-hover-lift.is-visible:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(0, 0, 0, .35); }
+.dkt-hover-bounce:hover .dkt-svg { animation: dkt-bounce .7s ease infinite; }
+.dkt-hover-pulse.is-visible:hover { animation: dkt-pulse 1s ease infinite; }
+.dkt-hover-glow:hover { box-shadow: 0 0 0 4px rgba(255, 255, 255, .15), 0 0 28px 6px var(--dkt-color, #00e0b5); }
+.dkt-hover-spin.is-visible:hover { transform: rotate(360deg); }
+
+/* Il razzo parte */
+button.dkt.is-launching .dkt-svg { animation: dkt-launch .8s cubic-bezier(.5, 0, .9, .4) forwards; }
+
+@keyframes dkt-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes dkt-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.1; } }
+@keyframes dkt-launch { 0% { transform: none; opacity: 1; } 60% { transform: translateY(-160%); opacity: 0; } 61% { transform: translateY(160%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+@media (max-width: 600px) { .dkt-side-right { right: 14px; } .dkt-side-left { left: 14px; } }
+@media (prefers-reduced-motion: reduce) { button.dkt, button.dkt.is-visible { transition: opacity .2s; } .dkt .dkt-svg, button.dkt:hover { animation: none !important; } }
+@media print { button.dkt { display: none !important; } }
+
+/* Anello con gradiente a più colori: i colori seguono l'arco di avanzamento */
+.dkt-grad, .dkt-grad > span { position: absolute; inset: 0; border-radius: 50%; }
+.dkt-grad {
+	-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+	mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+.dkt-grad::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .18; }
+.dkt-grad > span {
+	background: conic-gradient(var(--dkt-grad1), var(--dkt-grad2), var(--dkt-grad3), var(--dkt-grad1));
+	-webkit-mask: conic-gradient(#000 var(--p, 0deg), transparent 0);
+	mask: conic-gradient(#000 var(--p, 0deg), transparent 0);
+}

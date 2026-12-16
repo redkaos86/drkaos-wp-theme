@@ -1,0 +1,8 @@
+/* DR.KAOS WP THEME - effetti che seguono il mouse */
+.dk-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 99970; }
+.dk-fx.is-screen { mix-blend-mode: screen; }
+.dk-magnet { transition: translate .25s cubic-bezier(.2, .8, .2, 1); }
+/* Il visitatore ha fermato animazioni o distrazioni dal pannello di accessibilità */
+html.dka-still .dk-fx, html.dka-calm .dk-fx, html.dka-cursor .dk-fx, html.dka-sr .dk-fx,
+html.a11y-still .dk-fx, html.a11y-calm .dk-fx, html.a11y-cursor .dk-fx, html.a11y-sr .dk-fx { display: none !important; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce), print { .dk-fx { display: none !important; } }
