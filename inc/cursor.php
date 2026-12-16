@@ -43,6 +43,7 @@ function drkaos_cursor_defaults() {
  */
 function drkaos_cursor_shapes() {
 	return array(
+		'none'     => __( 'Nessuna (cursore normale del mouse)', 'drkaos-wp-theme' ),
 		'dot'      => __( 'Pallina che segue il mouse', 'drkaos-wp-theme' ),
 		'ring'     => __( 'Anello', 'drkaos-wp-theme' ),
 		'dot_ring' => __( 'Pallina + anello', 'drkaos-wp-theme' ),
@@ -216,6 +217,10 @@ add_action( 'customize_register', 'drkaos_cursor_customize_register' );
  */
 function drkaos_cursor_active() {
 	if ( is_admin() || ! drkaos_cursor_opt( 'enable' ) || ! apply_filters( 'drkaos_cursor_enabled', true ) ) {
+		return false;
+	}
+	// "Nessuna": resta il cursore del sistema (gli effetti che seguono il mouse funzionano comunque).
+	if ( 'none' === drkaos_cursor_opt( 'shape' ) ) {
 		return false;
 	}
 	// Mai dentro l'editor/anteprima di Elementor.
