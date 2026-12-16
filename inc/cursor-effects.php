@@ -38,7 +38,6 @@ function drkaos_fx_effects() {
 function drkaos_fx_defaults() {
 	return array(
 		'effect'    => 'none',
-		'color'     => '',
 		'rainbow'   => false,
 		'intensity' => 5,
 		'size'      => 5,
@@ -57,6 +56,43 @@ function drkaos_fx_defaults() {
 function drkaos_fx_opt( $key ) {
 	$defaults = drkaos_fx_defaults();
 	return get_theme_mod( 'drkaos_fx_' . $key, $defaults[ $key ] );
+}
+
+/**
+ * Effetti che hanno un proprio colore (le onde al clic hanno il loro, indipendente dall'effetto scelto).
+ *
+ * @return array chiave => etichetta del selettore colore.
+ */
+function drkaos_fx_color_labels() {
+	return array(
+		'fog'     => __( 'Colore della nebbia', 'drkaos-wp-theme' ),
+		'glow'    => __( 'Colore dell’alone', 'drkaos-wp-theme' ),
+		'trail'   => __( 'Colore della scia', 'drkaos-wp-theme' ),
+		'sparkle' => __( 'Colore delle scintille', 'drkaos-wp-theme' ),
+		'bubbles' => __( 'Colore delle bolle', 'drkaos-wp-theme' ),
+		'ripple'  => __( 'Colore delle onde al clic', 'drkaos-wp-theme' ),
+	);
+}
+
+/**
+ * Colore di un effetto: il suo, altrimenti il vecchio colore unico, altrimenti l'accento del brand.
+ *
+ * @param string $effect Chiave dell'effetto.
+ * @return string
+ */
+function drkaos_fx_color( $effect ) {
+	$choices = array(
+		get_theme_mod( 'drkaos_fx_color_' . $effect, '' ),
+		get_theme_mod( 'drkaos_fx_color', '' ),
+		get_theme_mod( 'drkaos_accent', '#00e0b5' ),
+	);
+	foreach ( $choices as $choice ) {
+		$color = sanitize_hex_color( $choice );
+		if ( $color ) {
+			return $color;
+		}
+	}
+	return '#00e0b5';
 }
 
 /**
@@ -79,7 +115,7 @@ function drkaos_fx_customize_register( $wp_customize ) {
 			},
 			array( 'label' => __( 'Effetto che segue il mouse', 'drkaos-wp-theme' ), 'description' => __( 'Funziona anche con il cursore personalizzato spento.', 'drkaos-wp-theme' ), 'type' => 'select', 'choices' => drkaos_fx_effects() ),
 		),
-		'rainbow'   => array( $bool, array( 'label' => __( 'Effetto multicolore (ignora il colore scelto)', 'drkaos-wp-theme' ), 'type' => 'checkbox' ) ),
+		'rainbow'   => array( $bool, array( 'label' => __( 'Effetto multicolore (ignora i colori scelti)', 'drkaos-wp-theme' ), 'type' => 'checkbox' ) ),
 		'intensity' => array( $step, array( 'label' => __( 'Intensità dell’effetto', 'drkaos-wp-theme' ), 'type' => 'range', 'input_attrs' => $range ) ),
 		'size'      => array( $step, array( 'label' => __( 'Ampiezza dell’effetto', 'drkaos-wp-theme' ), 'type' => 'range', 'input_attrs' => $range ) ),
 		'blend'     => array(
@@ -102,22 +138,44 @@ function drkaos_fx_customize_register( $wp_customize ) {
 	foreach ( $fields as $key => $f ) {
 		$wp_customize->add_setting( 'drkaos_fx_' . $key, array( 'default' => $d[ $key ], 'sanitize_callback' => $f[0] ) );
 		$wp_customize->add_control( 'drkaos_fx_' . $key, array_merge( $f[1], array( 'section' => 'drkaos_cursor' ) ) );
-	}
 
-	$wp_customize->add_setting( 'drkaos_fx_color', array( 'default' => '', 'sanitize_callback' => 'sanitize_hex_color' ) );
+		// Sotto il menu dell'effetto i colori dei vari effetti; sotto "Onde al clic" il loro colore.
+		if ( 'effect' === $key ) {
+			foreach ( array( 'fog', 'glow', 'trail', 'sparkle', 'bubbles' ) as $effect ) {
+				drkaos_fx_add_color_control( $wp_customize, $effect );
+			}
+		} elseif ( 'ripple' === $key ) {
+			drkaos_fx_add_color_control( $wp_customize, 'ripple' );
+		}
+	}
+}
+add_action( 'customize_register', 'drkaos_fx_customize_register', 20 );
+
+/**
+ * Un selettore colore per un effetto.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer.
+ * @param string               $effect       Chiave dell'effetto.
+ */
+function drkaos_fx_add_color_control( $wp_customize, $effect ) {
+	$labels = drkaos_fx_color_labels();
+	$wp_customize->add_setting( 'drkaos_fx_color_' . $effect, array( 'default' => '', 'sanitize_callback' => 'sanitize_hex_color' ) );
 	$wp_customize->add_control(
 		new WP_Customize_Color_Control(
 			$wp_customize,
-			'drkaos_fx_color',
+			'drkaos_fx_color_' . $effect,
 			array(
-				'label'       => __( 'Colore dell’effetto', 'drkaos-wp-theme' ),
-				'description' => __( 'Vuoto = colore accento del brand.', 'drkaos-wp-theme' ),
-				'section'     => 'drkaos_cursor',
+				'label'           => $labels[ $effect ],
+				'description'     => __( 'Vuoto = colore accento del brand.', 'drkaos-wp-theme' ),
+				'section'         => 'drkaos_cursor',
+				'active_callback' => function () use ( $effect ) {
+					return 'ripple' === $effect ? (bool) drkaos_fx_opt( 'ripple' ) : drkaos_fx_opt( 'effect' ) === $effect;
+				},
 			)
 		)
 	);
 }
-add_action( 'customize_register', 'drkaos_fx_customize_register', 20 );
+
 
 /** CSS e JS sul sito, solo se serve. */
 function drkaos_fx_enqueue() {
@@ -133,11 +191,6 @@ function drkaos_fx_enqueue() {
 		return;
 	}
 
-	$color = sanitize_hex_color( drkaos_fx_opt( 'color' ) );
-	if ( ! $color ) {
-		$color = sanitize_hex_color( get_theme_mod( 'drkaos_accent', '#00e0b5' ) );
-	}
-
 	wp_enqueue_style( 'drkaos-fx', DRKAOS_THEME_URL . '/assets/css/cursor-fx.css', array(), drkaos_asset_ver( '/assets/css/cursor-fx.css' ) );
 	wp_enqueue_script( 'drkaos-fx', DRKAOS_THEME_URL . '/assets/js/cursor-fx.js', array(), drkaos_asset_ver( '/assets/js/cursor-fx.js' ), true );
 	wp_add_inline_script(
@@ -145,7 +198,8 @@ function drkaos_fx_enqueue() {
 		'window.drkaosFx = ' . drkaos_json(
 			array(
 				'effect'    => $effect,
-				'color'     => $color ? $color : '#00e0b5',
+				'color'       => drkaos_fx_color( 'none' === $effect ? 'ripple' : $effect ),
+				'rippleColor' => drkaos_fx_color( 'ripple' ),
 				'rainbow'   => (bool) drkaos_fx_opt( 'rainbow' ),
 				'intensity' => (int) drkaos_fx_opt( 'intensity' ),
 				'size'      => (int) drkaos_fx_opt( 'size' ),

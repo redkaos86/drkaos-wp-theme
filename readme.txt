@@ -17,6 +17,9 @@ Nessun stile imposto, nessuna dipendenza. Supporta le Theme Locations di Element
 3. Installa Elementor e costruisci header, footer e pagine.
 
 == Changelog ==
+= 2.5.2 =
+* Un colore separato per ogni effetto del mouse (nebbia, alone, scia, scintille, bolle, onde al clic); resta l'effetto multicolore.
+
 = 2.5.1 =
 * Nuova forma del cursore "Nessuna": resta il cursore normale del mouse, con o senza effetti.
 

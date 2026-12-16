@@ -25,6 +25,7 @@
 		return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)];
 	}
 	var base = rgb(cfg.color);
+	var rippleBase = rgb(cfg.rippleColor || cfg.color);
 
 	function hue(h) {
 		var f = function (n) {
@@ -33,7 +34,7 @@
 		};
 		return [f(5), f(3), f(1)];
 	}
-	function color() { return cfg.rainbow ? hue((performance.now() / 4000) % 1) : base; }
+	function color(own) { return cfg.rainbow ? hue((performance.now() / 4000) % 1) : (own || base); }
 	function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
 
 	function makeCanvas() {
@@ -328,7 +329,7 @@
 		}
 
 		return {
-			ripple: function (x, y) { rings.push({ x: x, y: y, t: 0, c: color() }); kick(); }
+			ripple: function (x, y) { rings.push({ x: x, y: y, t: 0, c: color(rippleBase) }); kick(); }
 		};
 	}
 
